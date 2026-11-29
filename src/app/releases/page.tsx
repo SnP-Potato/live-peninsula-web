@@ -5,7 +5,7 @@ export default async function ReleasesPage() {
 
   return (
     <div className="min-h-screen bg-canvas text-label">
-      <div className="mx-auto max-w-3xl px-6 pt-40 pb-32 sm:pt-48">
+      <div className="mx-auto max-w-3xl px-6 pt-[calc(var(--nav-h)+72px)] pb-32 sm:pt-[calc(var(--nav-h)+96px)]">
         <h1
           className="type-display rise text-center"
           style={{ '--i': 0 } as React.CSSProperties}
@@ -21,7 +21,7 @@ export default async function ReleasesPage() {
               style={{ '--i': i + 1 } as React.CSSProperties}
             >
               <div className="flex items-center gap-3">
-                <span className="rounded-full bg-white/10 px-3 py-1 text-[13px] font-semibold text-label">
+                <span className="rounded-full bg-white px-3 py-1 text-[13px] font-semibold text-label">
                   {release.version}
                 </span>
                 <span className="text-[13px] text-label-tertiary">
