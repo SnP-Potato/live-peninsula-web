@@ -1,27 +1,23 @@
 import { NextResponse } from 'next/server';
+import { compareVersions, fetchGithubReleases } from '@/lib/github-releases';
+
+const DMG_NAME = /(\d+\.\d+\.\d+)\.dmg$/;
 
 export async function GET() {
-  const GITHUB_API_URL = 'https://api.github.com/repos/SnP-Potato/Live-Peninsula-Release/releases/latest';
   try {
-    const res = await fetch(GITHUB_API_URL);
-    if (!res.ok) throw new Error('Failed to fetch release info');
+    const releases = await fetchGithubReleases();
 
-    const releaseData = await res.json();
+    const latest = releases
+      .filter((release) => !release.draft && !release.prerelease)
+      .flatMap((release) => release.assets)
+      .flatMap((asset) => {
+        const version = DMG_NAME.exec(asset.name)?.[1];
+        return version ? [{ version, url: asset.browser_download_url }] : [];
+      })
+      .sort((a, b) => compareVersions(b.version, a.version))[0];
+    if (!latest) throw new Error('No release assets found');
 
-    const asset = releaseData.assets?.[0];
-    if (!asset) throw new Error('No release assets found');
-
-    const assetRes = await fetch(asset.browser_download_url);
-    if (!assetRes.ok) throw new Error('Failed to download asset');
-
-    const buffer = await assetRes.arrayBuffer();
-
-    return new NextResponse(buffer, {
-      headers: {
-        'Content-Disposition': 'attachment; filename="Live Peninsula.dmg"',
-        'Content-Type': 'application/x-apple-diskimage',
-      },
-    });
+    return NextResponse.redirect(latest.url);
   } catch (err) {
     console.error(err);
     return NextResponse.json(
