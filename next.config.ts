@@ -53,6 +53,17 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },
+  async redirects() {
+    // One address for everyone: www goes to the bare domain.
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.livepeninsula.app' }],
+        destination: 'https://livepeninsula.app/:path*',
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
