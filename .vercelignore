@@ -1,0 +1,10 @@
+# Never upload local-only folders when deploying with the Vercel CLI.
+.apply
+.claude
+.git
+.next
+node_modules
+.DS_Store
+.env*
+*.pem
+*.tsbuildinfo

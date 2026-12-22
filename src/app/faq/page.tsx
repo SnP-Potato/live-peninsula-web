@@ -20,7 +20,7 @@ export default function FAQPage() {
 
   return (
     <div className="min-h-screen bg-canvas text-label">
-      <div className="mx-auto max-w-3xl px-6 pt-40 pb-32 sm:pt-48">
+      <div className="mx-auto max-w-3xl px-6 pt-[calc(var(--nav-h)+72px)] pb-32 sm:pt-[calc(var(--nav-h)+96px)]">
         <h1
           className="type-display rise text-center"
           style={{ '--i': 0 } as React.CSSProperties}
@@ -44,7 +44,7 @@ export default function FAQPage() {
                     aria-expanded={isOpen}
                     aria-controls={`faq-answer-${i}`}
                     onClick={() => toggle(i)}
-                    className="-mx-4 flex w-[calc(100%+2rem)] items-center justify-between gap-6 rounded-2xl px-4 py-6 text-left text-[19px] font-semibold tracking-[-0.015em] transition-colors duration-200 hover:bg-white/[0.04] active:bg-white/[0.08] sm:text-[21px]"
+                    className="-mx-4 flex w-[calc(100%+2rem)] items-center justify-between gap-6 rounded-2xl px-4 py-6 text-left text-[19px] font-semibold tracking-[-0.015em] transition-colors duration-200 hover:bg-black/[0.03] active:bg-black/[0.06] sm:text-[21px]"
                   >
                     <span>{faq.question}</span>
                     <Add

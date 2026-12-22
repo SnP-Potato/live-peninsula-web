@@ -15,19 +15,26 @@
   --color-blue: #0000FF;
 }
 
-/* Apple-style dark palette. `static` keeps every token in the output, since
-   some are only referenced via var() in globals.css. */
+/* Apple product-page palette: white and light-grey grounds, near-black ink,
+   one blue for actions. `static` keeps every token in the output, since some
+   are only referenced via var() in globals.css. */
 @theme static {
-  --color-canvas: #000000;
-  --color-surface: #1d1d1f;
-  --color-surface-raised: #2c2c2e;
-  --color-label: #f5f5f7;
-  --color-label-secondary: #a1a1a6;
-  --color-label-tertiary: #6e6e73;
-  --color-hairline: rgb(255 255 255 / 0.12);
+  --color-canvas: #ffffff;
+  --color-surface: #f5f5f7;
+  --color-surface-raised: #ffffff;
+  --color-label: #1d1d1f;
+  --color-label-secondary: #6e6e73;
+  --color-label-tertiary: #86868b;
+  --color-hairline: #d2d2d7;
   --color-action: #0071e3;
   --color-action-hover: #0077ed;
-  --color-link: #2997ff;
+  --color-link: #0066cc;
+
+  /* The one dark band. */
+  --color-night: #000000;
+  --color-night-label: #f5f5f7;
+  --color-night-secondary: #86868b;
+  --color-night-link: #2997ff;
 }
 
 @theme inline {
