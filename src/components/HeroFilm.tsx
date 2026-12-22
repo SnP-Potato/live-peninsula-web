@@ -3,9 +3,10 @@
 import { useEffect, useRef, useState } from 'react';
 
 /**
- * The real recording of the app: the top of a MacBook screen, cropped in on
- * the notch. Plays muted on a loop, with a pause button; reduced motion keeps
- * it still until someone presses play.
+ * A recording of the real app, captured at the Mac's full Retina resolution:
+ * the Now Playing indicator, the notch opening into the music card, and the
+ * volume indicator. Plays muted on a loop with a pause button; reduced motion
+ * shows the poster until someone presses play.
  */
 export default function HeroFilm() {
   const ref = useRef<HTMLVideoElement>(null);
@@ -27,26 +28,27 @@ export default function HeroFilm() {
 
   return (
     <div className="relative rounded-[26px] bg-[#0d0d0f] p-[9px] shadow-[0_30px_60px_-20px_rgb(0_0_0/0.45)] ring-1 ring-black/10 sm:rounded-[30px] sm:p-3">
-      <div className="relative aspect-[16/7] overflow-hidden rounded-[17px] bg-[#0a0f8a] sm:aspect-[16/9] sm:rounded-[19px] lg:aspect-[1056/250]">
+      <div className="relative aspect-[1080/350] overflow-hidden rounded-[17px] bg-[#b8cdf0] sm:rounded-[19px]">
         <video
           ref={ref}
-          className="absolute top-0 left-1/2 w-[330%] max-w-none -translate-x-1/2 sm:w-[300%]"
+          className="absolute inset-0 size-full object-cover"
           muted
           loop
           playsInline
-          preload="metadata"
-          aria-label="Live Peninsula in a MacBook notch, showing charging, music and volume"
+          preload="auto"
+          poster="/imgs/notch-demo-poster.jpg"
+          aria-label="Live Peninsula in a MacBook notch: the Now Playing indicator, the notch opening into the music card, then the volume indicator"
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
         >
-          <source src="/vids/Intro.mp4" type="video/mp4" />
+          <source src="/vids/notch-demo.mp4" type="video/mp4" />
         </video>
 
         <button
           type="button"
           onClick={toggle}
           aria-label={playing ? 'Pause video' : 'Play video'}
-          className="pressable absolute right-3 bottom-3 flex size-11 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md hover:bg-white/30"
+          className="pressable absolute right-2 bottom-2 flex size-11 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-md hover:bg-black/55 sm:right-3 sm:bottom-3"
         >
           {playing ? (
             <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">

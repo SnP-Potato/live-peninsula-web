@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import HeroFilm from '@/components/HeroFilm';
@@ -12,6 +13,10 @@ import {
   NowPlayingScreen,
   TrayMini,
 } from '@/components/NotchMocks';
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+};
 
 const highlights = [
   {
@@ -121,6 +126,11 @@ export default function Home() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/icons/spotify.svg" alt="" width={22} height={22} className="size-[22px]" />
               Spotify
+            </span>
+            <span className="flex items-center gap-2">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/icons/youtube.svg" alt="" width={24} height={17} className="h-[17px] w-6" />
+              YouTube
             </span>
           </p>
 

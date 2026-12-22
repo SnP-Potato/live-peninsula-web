@@ -40,7 +40,7 @@ export default function SiteNav() {
         Skip to content
       </a>
 
-      <div className="border-b border-black/10 bg-white/80 backdrop-blur-xl backdrop-saturate-150">
+      <div className="material border-b border-black/10 bg-white/80 backdrop-blur-xl backdrop-saturate-150">
         <nav
           aria-label="Primary"
           className="wrap flex h-[var(--nav-h)] items-center justify-between"
@@ -108,7 +108,7 @@ export default function SiteNav() {
       <div
         id="nav-menu"
         inert={!open}
-        className={`grid border-b border-black/10 bg-white/95 backdrop-blur-xl transition-[grid-template-rows,opacity] duration-500 ease-(--spring) md:hidden ${
+        className={`material grid border-b border-black/10 bg-white/95 backdrop-blur-xl transition-[grid-template-rows,opacity] duration-500 ease-(--spring) md:hidden ${
           open ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] border-transparent opacity-0'
         }`}
       >

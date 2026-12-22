@@ -1,7 +1,19 @@
-/* Live HTML mock-ups of the app's own screens. Every name and number in
-   them is sample data for the picture. */
+/* Pictures of the app's own screens. The Now Playing card is a real capture
+   of Live Peninsula; the Lock Screen can't be captured on macOS, so its card
+   is drawn to match, with the same song. The rest is sample data. */
 
+import Image from 'next/image';
 import { AirPlay, Bolt, Heart, LockGlyph, Next, Pause, Prev, Sun } from './glyphs';
+
+/** The song playing when the real Now Playing card was captured. */
+export const nowPlaying = {
+  title: 'Young Dumb & Broke',
+  artist: 'Khalid',
+  art: '/imgs/now-playing-art.jpg',
+  at: '1:02',
+  left: '-2:20',
+  fill: '31%',
+};
 
 export function MenuBar() {
   return (
@@ -19,17 +31,22 @@ export function MenuBar() {
   );
 }
 
-function TrackInfo({ size = 'lg' }: { size?: 'lg' | 'sm' }) {
+export function TrackInfo({ size = 'lg', bars = 'text-[#8fc1ff]' }: { size?: 'lg' | 'sm'; bars?: string }) {
+  const px = size === 'lg' ? 56 : 44;
   return (
     <div className="flex items-center gap-3.5">
-      <div
-        className={`art-a shrink-0 ${size === 'lg' ? 'size-14 rounded-[12px]' : 'size-11 rounded-[10px]'}`}
+      <Image
+        src={nowPlaying.art}
+        alt=""
+        width={px}
+        height={px}
+        className={`shrink-0 object-cover shadow-[0_4px_12px_rgb(0_0_0/0.3)] ${size === 'lg' ? 'size-14 rounded-[12px]' : 'size-11 rounded-[10px]'}`}
       />
       <div className="min-w-0 flex-1">
-        <p className="truncate text-[15px] font-semibold tracking-[-0.01em]">Low Tide</p>
-        <p className="truncate text-[13px] text-white/60">Harbor Lights</p>
+        <p className="truncate text-[15px] font-semibold tracking-[-0.01em]">{nowPlaying.title}</p>
+        <p className="truncate text-[13px] text-white/60">{nowPlaying.artist}</p>
       </div>
-      <div className="bars flex h-6 items-end gap-[3px] text-[#ff8a65]" aria-hidden="true">
+      <div className={`bars flex h-6 items-end gap-[3px] ${bars}`} aria-hidden="true">
         <i />
         <i />
         <i />
@@ -39,7 +56,7 @@ function TrackInfo({ size = 'lg' }: { size?: 'lg' | 'sm' }) {
   );
 }
 
-function Progress({ at = '1:12', left = '-2:36', fill = '32%' }) {
+function Progress({ at = nowPlaying.at, left = nowPlaying.left, fill = nowPlaying.fill }) {
   return (
     <div className="mt-4 flex items-center gap-2.5 text-[11px] text-white/55 tabular-nums">
       <span>{at}</span>
@@ -51,35 +68,30 @@ function Progress({ at = '1:12', left = '-2:36', fill = '32%' }) {
   );
 }
 
-/** The notch opened into the Now Playing card, at the top of a Mac screen. */
+/** The real notch, captured from Live Peninsula, opened into the music card. */
 export function NowPlayingScreen() {
   return (
-    <div
-      className="mac-screen loop-host h-[300px] sm:h-[360px]"
-      role="img"
-      aria-label="The notch opened into a Now Playing card with album art, progress and playback controls"
-    >
+    <div className="mac-screen h-[220px] sm:h-[360px]">
       <MenuBar />
-      <div className="peninsula w-[min(84%,380px)] px-5 pt-8 pb-5">
-        <TrackInfo />
-        <Progress />
-        <div className="mt-3 flex items-center justify-center gap-9 text-white">
-          <Prev />
-          <Pause className="size-7" />
-          <Next />
-        </div>
-      </div>
+      <Image
+        src="/imgs/notch-music-card.png"
+        alt={`Live Peninsula's notch opened into the music card, playing ${nowPlaying.title} by ${nowPlaying.artist}, with progress and playback controls`}
+        width={540}
+        height={175}
+        sizes="(max-width: 767px) 100vw, 640px"
+        className="absolute top-0 left-1/2 z-[2] w-full max-w-[640px] -translate-x-1/2"
+      />
     </div>
   );
 }
 
-/** The Lock Screen music card, with its gold border, Heart and AirPlay. */
+/** The Lock Screen music card, drawn to match the app: gold border, Heart and AirPlay. */
 export function LockScreenPanel() {
   return (
     <div
       className="mac-screen mac-screen--dusk loop-host flex h-[300px] flex-col items-center px-5 pt-7 pb-5 text-white sm:h-[360px] sm:pt-9"
       role="img"
-      aria-label="The Mac Lock Screen with a music card that has a gold border, a Heart button and an AirPlay button"
+      aria-label={`The Mac Lock Screen with a music card for ${nowPlaying.title}, with a gold border, a Heart button and an AirPlay button`}
     >
       <p className="text-[14px] font-semibold text-white/85">Wednesday, November 25</p>
       <p className="mt-0.5 text-[64px] leading-none font-semibold tracking-[-0.02em] tabular-nums sm:text-[76px]">
@@ -87,7 +99,7 @@ export function LockScreenPanel() {
       </p>
       <div className="mt-auto w-full max-w-[300px] rounded-[22px] border border-[#e3c27a]/90 bg-black/35 p-4 backdrop-blur-xl">
         <TrackInfo size="sm" />
-        <Progress at="1:12" left="-2:36" fill="32%" />
+        <Progress />
         <div className="mt-3 flex items-center justify-between px-1 text-white">
           <Heart className="size-5 text-[#ff5a6e]" />
           <Prev />
