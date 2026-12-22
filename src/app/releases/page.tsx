@@ -1,4 +1,10 @@
+import type { Metadata } from 'next';
 import { getReleases } from '@/lib/releases';
+
+export const metadata: Metadata = {
+  title: 'Releases',
+  alternates: { canonical: '/releases' },
+};
 
 export default async function ReleasesPage() {
   const releases = await getReleases();
